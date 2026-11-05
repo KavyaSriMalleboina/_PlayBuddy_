@@ -5,6 +5,26 @@ import { apiFetch } from "../services/api";
 import "../styles/ReviewsSection.css";
 
 
+function getInitials(name = "") {
+    return name
+        .split(" ")
+        .map(w => w[0] || "")
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+}
+
+
+function formatDate(dateString) {
+    if (!dateString) return "";
+    return new Date(dateString).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+    });
+}
+
+
 function ReviewsSection({ playerId }) {
 
     const [reviews, setReviews] = useState([]);
@@ -185,7 +205,11 @@ function ReviewsSection({ playerId }) {
 
 
     if (loading) {
-        return <p>Loading reviews...</p>;
+        return (
+            <div className="reviews-loading">
+                Loading reviews...
+            </div>
+        );
     }
 
 
@@ -193,16 +217,23 @@ function ReviewsSection({ playerId }) {
 
         <section className="reviews-section">
 
+            {/* SECTION HEADER */}
+
             <div className="reviews-header">
 
-                <h2>Player Reviews</h2>
+                <div className="reviews-header-left">
+                    <span className="reviews-eyebrow">Community Feedback</span>
+                    <h2>Player Reviews</h2>
+                </div>
 
-                <span>
-                    {reviews.length} reviews
+                <span className="reviews-count-badge">
+                    {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
                 </span>
 
             </div>
 
+
+            {/* ALERTS */}
 
             {error && (
                 <p className="review-error">
@@ -226,7 +257,9 @@ function ReviewsSection({ playerId }) {
                     onSubmit={submitReview}
                 >
 
-                    <h3>Write a review</h3>
+                    <span className="review-form-title">Write a Review</span>
+
+                    <h3>Share your experience</h3>
 
                     <textarea
                         value={comment}
@@ -239,12 +272,13 @@ function ReviewsSection({ playerId }) {
 
                     <div className="review-form-footer">
 
-                        <span>
+                        <span className="review-char-count">
                             {comment.length}/1000
                         </span>
 
                         <button
                             type="submit"
+                            className="review-submit-btn"
                             disabled={submitting}
                         >
                             {submitting
@@ -260,19 +294,19 @@ function ReviewsSection({ playerId }) {
             )}
 
 
-            {/* EXISTING REVIEW */}
+            {/* EXISTING REVIEW NOTICE */}
 
             {eligibility?.has_review && (
 
                 <p className="review-info">
                     You have already reviewed this player.
-                    You can delete your review and submit a new one.
+                    You can delete your review below and submit a new one.
                 </p>
 
             )}
 
 
-            {/* NOT ELIGIBLE */}
+            {/* NOT ELIGIBLE NOTICE */}
 
             {!eligibility?.eligible && !eligibility?.has_review && (
 
@@ -291,7 +325,7 @@ function ReviewsSection({ playerId }) {
                 {reviews.length === 0 ? (
 
                     <p className="no-reviews">
-                        No reviews yet.
+                        No reviews yet. Be the first to leave one!
                     </p>
 
                 ) : (
@@ -305,9 +339,25 @@ function ReviewsSection({ playerId }) {
 
                             <div className="review-card-header">
 
-                                <h4>
-                                    {review.reviewer_name}
-                                </h4>
+                                <div className="review-author-row">
+
+                                    <span className="review-author-avatar">
+                                        {getInitials(review.reviewer_name)}
+                                    </span>
+
+                                    <div className="review-author-info">
+
+                                        <h4>{review.reviewer_name}</h4>
+
+                                        {review.created_at && (
+                                            <span className="review-card-date">
+                                                {formatDate(review.created_at)}
+                                            </span>
+                                        )}
+
+                                    </div>
+
+                                </div>
 
                                 {review.reviewer_id === eligibility?.current_user_id && (
                                     <button

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 import { apiFetch } from "../services/api";
@@ -325,7 +325,7 @@ return (
             className="public-back-btn"
             onClick={() => navigate(-1)}
         >
-            ← Back
+            â† Back
         </button>
 
 
@@ -542,24 +542,18 @@ return (
 
 
         {/* ==========================================
-            REVIEW STATISTICS
+            REVIEWS — SUMMARY + INDIVIDUAL LIST
         ========================================== */}
 
-        <section className="public-profile-section">
+        <section className="public-profile-section public-reviews-combined">
 
-            <div className="public-section-heading">
+            {/* Doughnut summary card — only when there are reviews */}
 
-                <div>
-                    <span>COMMUNITY FEEDBACK</span>
-                    <h2>Player Reviews</h2>
-                </div>
+            {totalReviews > 0 && (
 
-            </div>
+                <article className="public-review-card">
 
-
-            <article className="public-review-card">
-
-                {totalReviews > 0 ? (
+                    <p className="public-review-card-label">Review Summary</p>
 
                     <div className="public-review-chart-layout">
 
@@ -582,11 +576,8 @@ return (
                         >
 
                             <div className="public-doughnut-center">
-
                                 <strong>{totalReviews}</strong>
-
                                 <span>Reviews</span>
-
                             </div>
 
                         </div>
@@ -616,32 +607,27 @@ return (
 
                     </div>
 
-                ) : (
+                </article>
 
-                    <p className="public-empty-state">
-                        This player hasn't received any reviews yet.
-                    </p>
+            )}
 
-                )}
 
-            </article>
+            {/* Individual review cards + write form */}
+
+            {!isSelf && (
+                <ReviewsSection playerId={Number(playerId)} />
+            )}
+
+
+            {/* Empty state when viewing own profile with no reviews */}
+
+            {isSelf && totalReviews === 0 && (
+                <p className="public-empty-state">
+                    This player hasn&apos;t received any reviews yet.
+                </p>
+            )}
 
         </section>
-
-
-        {/* ==========================================
-            INDIVIDUAL REVIEWS
-        ========================================== */}
-
-        {!isSelf && (
-
-            <section className="public-profile-section">
-
-                <ReviewsSection playerId={Number(playerId)} />
-
-            </section>
-
-        )}
 
 
         {/* ==========================================
@@ -681,7 +667,7 @@ return (
                             onClick={() => setShowMutuals(false)}
                             aria-label="Close"
                         >
-                            ×
+                            Ã—
                         </button>
 
                     </div>
@@ -723,7 +709,7 @@ return (
                                 </div>
 
                                 <span className="public-mutual-arrow">
-                                    →
+                                    â†’
                                 </span>
 
                             </button>
