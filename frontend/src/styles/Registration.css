@@ -259,10 +259,10 @@
     transform: translateX(4px);
 }
 
-/* Sports selection grid in Registration */
-.registration-sports-grid {
+/* Sports selection grid */
+.registration-sports-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -271,18 +271,22 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 14px;
+    min-width: 0;
+    padding: 12px 14px;
     background: var(--pb-input-bg);
     border: 1px solid #dcece1;
-    border-radius: 12px;
+    border-radius: 16px;
+    box-sizing: border-box;
 }
 
 .registration-sport-label {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+    flex: 1;
     color: var(--pb-text-title);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-transform: capitalize;
     cursor: pointer;
@@ -291,18 +295,26 @@
 .registration-sport-label input[type="checkbox"] {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     accent-color: #206b4b;
     cursor: pointer;
 }
 
+.registration-sport-label span {
+    overflow-wrap: anywhere;
+}
+
 .registration-sport-row select {
-    padding: 6px 10px;
+    width: 42%;
+    min-width: 0;
+    flex-shrink: 0;
+    padding: 10px;
     background: var(--pb-card-bg-flat);
     border: 1px solid #d0e3d6;
-    border-radius: 8px;
+    border-radius: 12px;
     color: var(--pb-text-dark);
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .registration-submit-area {
