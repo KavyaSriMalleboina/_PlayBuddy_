@@ -26,8 +26,7 @@ function Registration() {
             badminton: "",
             tennis: "",
             volleyball: "",
-            table_tennis: "",
-            other: ""
+            table_tennis: ""
         }
     });
 
@@ -38,8 +37,7 @@ function Registration() {
         "badminton",
         "tennis",
         "volleyball",
-        "table_tennis",
-        "other"
+        "table_tennis"
     ];
 
     const handleSportChange = (e) => {

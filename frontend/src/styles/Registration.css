@@ -355,10 +355,44 @@
 
 
 
-/* Registration Responsive Design */
+/* Tablets and mobile */
 @media (max-width: 768px) {
+
+    .registration-page {
+        padding: 20px 12px;
+    }
+
+    .registration-page .credentials.registration-form {
+        padding: 28px 24px;
+    }
+
     .registration-grid,
-    .registration-sports-grid {
+    .registration-sports-list {
         grid-template-columns: 1fr;
     }
+
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+
+    .registration-page .credentials.registration-form {
+        padding: 24px 16px;
+    }
+
+    .registration-sport-row {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .registration-sport-row select {
+        width: 45%;
+        font-size: 12px;
+        padding: 9px 6px;
+    }
+
+    .registration-sport-label {
+        font-size: 13px;
+    }
+
 }
