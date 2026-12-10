@@ -11,6 +11,13 @@ DB_URL = os.getenv("DB_URL")
 if not DB_URL:
     raise ValueError("DB_URL is not configured")
 
+if DB_URL.startswith("postgresql://"):
+    DB_URL = DB_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg2://",
+        1
+    )
+
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
