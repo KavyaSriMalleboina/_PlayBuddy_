@@ -25,3 +25,22 @@ ACCESS_TOKEN_EXPIRE_MINUTES = int(
 GEMINI_MODEL = os.getenv("GEMINI_MODEL")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173"
+    ).split(",")
+]
+
+
+# COOKIE
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+
+COOKIE_SECURE = ENVIRONMENT == "production"
+
+COOKIE_SAMESITE = os.getenv(
+    "COOKIE_SAMESITE",
+    "lax"
+)

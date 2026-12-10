@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from services.meetup_lifecycle import reconcile_meetup
 from db.base import Base
 from db.database import engine
+from core.config import CORS_ORIGINS
 
 from models.user import User
 from models.sports import Sport
@@ -73,12 +74,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000"
-    ],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

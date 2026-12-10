@@ -7,6 +7,7 @@ from models.user_sports import UserSport
 
 from db.database import get_db
 from core.security import *
+from core.config import COOKIE_SECURE, COOKIE_SAMESITE
 
 from schemas.auth import RegisterRequest,LoginRequest
 
@@ -125,8 +126,8 @@ def login(
         key="access_token",
         value=access_token,
         httponly=True,
-        secure=False,
-        samesite="lax",
+        secure=COOKIE_SECURE,
+        samesite=COOKIE_SAMESITE,
         max_age=60 * 60
     )
 
@@ -139,7 +140,10 @@ def login(
 def logout(response: Response):
 
     response.delete_cookie(
-        key="access_token"
+        key="access_token",
+        httponly=True,
+        secure=COOKIE_SECURE,
+        samesite=COOKIE_SAMESITE
     )
 
     return {
