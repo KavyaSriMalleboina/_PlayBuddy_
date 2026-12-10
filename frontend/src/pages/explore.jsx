@@ -88,7 +88,11 @@ function Explore() {
 
                 if (cancelled) return;
 
-                setPlayers(data.players ?? []);
+                setPlayers(
+                    isSearching
+                        ? (data.players ?? [])
+                        : (data.recommendations ?? [])
+                );
 
             } catch (err) {
                 if (
@@ -392,6 +396,7 @@ function Explore() {
                                 key={player.id}
                                 player={player}
                                 onClick={() => openPlayerProfile(player)}
+                                showScore={!isSearching}
                             />
                         ))}
 

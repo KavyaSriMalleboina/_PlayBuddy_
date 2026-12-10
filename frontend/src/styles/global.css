@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    PLAYBUDDY MAIN STYLESHEET
    Design Language: Mixture of rich dark teal, crisp mint-white, deep charcoal/black, and slate grey
    ========================================================================== */
@@ -17,14 +17,17 @@
     --pb-teal-border: rgba(67, 193, 124, 0.28);
     --pb-teal-glow: rgba(3, 191, 128, 0.2);
 
-    /* Crisp Off-White & Light Surfaces */
-    --pb-card-bg: #f8fcf8;
-    --pb-card-bg-gradient: linear-gradient(135deg, #f9fcf9, #eef7f0);
-    --pb-card-hero-gradient: radial-gradient(circle at 85% 20%, rgba(186, 231, 197, 0.45), transparent 45%), linear-gradient(135deg, #f9fcf9, #eaf6ed);
-    --pb-card-border: rgba(213, 237, 220, 0.95);
+    /* Card Surfaces — warm grey-green gradient for 3D depth */
+    --pb-card-bg: linear-gradient(160deg, #f4f9f5 0%, #e8f2eb 100%);
+    --pb-card-bg-flat: #edf5ef;
+    --pb-card-bg-gradient: linear-gradient(145deg, #f2f8f4 0%, #e5f0e8 60%, #ddeae0 100%);
+    --pb-card-hero-gradient: radial-gradient(circle at 85% 20%, rgba(186, 231, 197, 0.55), transparent 45%), linear-gradient(145deg, #f2f8f4, #e2ede6);
+    --pb-card-border: rgba(160, 205, 175, 0.85);
     --pb-card-border-hover: #38a66a;
-    --pb-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    --pb-card-shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.2);
+    --pb-card-shadow: 0 1px 0px rgba(255,255,255,0.75) inset, 0 8px 24px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.1);
+    --pb-card-shadow-hover: 0 1px 0px rgba(255,255,255,0.75) inset, 0 18px 40px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+    --pb-card-white: #ffffff;
+    --pb-input-bg: #f8fcf9;
 
     /* Dark/Charcoal Typography on Light Cards */
     --pb-text-dark: #193f2e;

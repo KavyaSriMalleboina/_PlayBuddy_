@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    LOGIN & REGISTRATION PAGES (Hero Card Mixture)
    ========================================================================== */
 
@@ -193,7 +193,7 @@
     padding: 0 14px;
     border: 1.5px solid #d0e3d6;
     border-radius: 12px;
-    background: #ffffff;
+    background: var(--pb-input-bg);
     color: var(--pb-text-dark);
     font-family: inherit;
     font-size: 14px;
@@ -272,7 +272,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 10px 14px;
-    background: #ffffff;
+    background: var(--pb-input-bg);
     border: 1px solid #dcece1;
     border-radius: 12px;
 }
@@ -297,7 +297,7 @@
 
 .registration-sport-row select {
     padding: 6px 10px;
-    background: #f8fcf8;
+    background: var(--pb-card-bg-flat);
     border: 1px solid #d0e3d6;
     border-radius: 8px;
     color: var(--pb-text-dark);

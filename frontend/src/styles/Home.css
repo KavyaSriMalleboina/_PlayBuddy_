@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    HOME PAGE BASE & HERO (Preserved and Reference Standard)
    ========================================================================== */
 
@@ -283,7 +283,7 @@
     padding: 32px;
     border: 1px solid rgba(213, 237, 220, 0.9);
     border-radius: 22px;
-    background: #f8fcf8;
+    background: var(--pb-card-bg);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 

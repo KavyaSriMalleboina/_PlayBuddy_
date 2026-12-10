@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    REVIEWS SECTION
    Design Language: Teal + Mint-White + Charcoal + Slate Grey
    ========================================================================== */
@@ -105,7 +105,7 @@
 }
 
 .review-info::before {
-    content: "ℹ";
+    content: "â„¹";
     display: flex;
     align-items: center;
     justify-content: center;
@@ -154,7 +154,7 @@
     min-height: 120px;
     resize: vertical;
     padding: 14px 16px;
-    background: #ffffff;
+    background: var(--pb-input-bg);
     border: 1.5px solid #cde3d5;
     border-radius: 14px;
     color: var(--pb-text-dark);

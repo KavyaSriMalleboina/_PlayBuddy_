@@ -1,20 +1,9 @@
 from pwdlib import PasswordHash
 import jwt
 from datetime import datetime,timezone,timedelta
-import os
-from pathlib import Path
-from dotenv import load_dotenv
-
-PATH = Path(__file__).resolve().parents[3]
-
-load_dotenv(PATH/".env")
+from core.config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 
 password_hash = PasswordHash.recommended()
-
-SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = os.getenv("ALGORITHM")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES"))
-
 
 def hash_password(password):
     return password_hash.hash(password)

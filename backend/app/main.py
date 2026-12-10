@@ -31,7 +31,6 @@ from routes.meetup_outcomes import router as meetup_outcomes_router
 from routes.meetup_history import router as meetup_history_router
 from routes.reviews import router as review_router
 
-
 Base.metadata.create_all(bind=engine)
 
 def reconcile_due_meetups():

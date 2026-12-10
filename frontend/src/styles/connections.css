@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    CONNECTIONS PAGE (Teal + Mint-White + Charcoal + Grey Harmony)
    ========================================================================== */
 
@@ -194,7 +194,7 @@
     gap: 10px;
     height: 42px;
     padding: 0 14px;
-    background: #ffffff;
+    background: var(--pb-input-bg);
     border: 1px solid var(--pb-card-border);
     border-radius: 11px;
 }
@@ -234,7 +234,7 @@
     gap: 8px;
     height: 42px;
     padding: 0 14px;
-    background: #ffffff;
+    background: var(--pb-input-bg);
     border: 1px solid var(--pb-card-border);
     border-radius: 11px;
 }
@@ -302,7 +302,7 @@
 .connection-secondary-btn {
     flex: 1;
     padding: 10px 14px;
-    background: #ffffff;
+    background: var(--pb-card-bg-flat);
     color: var(--pb-text-title);
     border: 1px solid #d4e8d9;
     border-radius: 10px;
@@ -313,7 +313,7 @@
 }
 
 .connection-secondary-btn:hover:not(:disabled) {
-    background: #f0f7f2;
+    background: #e0ede4;
 }
 
 .connection-danger-btn {

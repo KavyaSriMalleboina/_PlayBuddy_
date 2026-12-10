@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
 
+from services.sentiment import analyze_sentiment
 from db.database import get_db
 from core.dependencies import get_current_user
 
@@ -176,7 +177,7 @@ def create_review(
         reviewer_id=current_user.id,
         reviewed_user_id=player_id,
         comment=data.comment.strip(),
-        sentiment="neutral"
+        sentiment=analyze_sentiment(data.comment.strip())
     )
 
     db.add(review)

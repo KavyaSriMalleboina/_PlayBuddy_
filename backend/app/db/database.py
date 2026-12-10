@@ -1,16 +1,6 @@
 from sqlalchemy import *
 from sqlalchemy.orm import *
-
-import os
-from pathlib import Path
-from dotenv import load_dotenv
-
-
-PATH = Path(__file__).resolve().parents[3]
-
-load_dotenv(PATH/".env")
-
-DB_URL = os.getenv("DB_URL")
+from core.config import DB_URL
 
 engine = create_engine(DB_URL)
 

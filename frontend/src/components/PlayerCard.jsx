@@ -1,6 +1,6 @@
 import "../styles/explore.css";
 
-function PlayerCard({ player, onClick }) {
+function PlayerCard({ player, onClick, showScore = false }) {
     const fullName = [
         player.first_name,
         player.last_name
@@ -60,16 +60,19 @@ function PlayerCard({ player, onClick }) {
                 </div>
 
             </div>
+            {showScore && (
+                <div className="match-score">
+                    <span>Match Score</span>
+                    <strong>{player.similarity_score}%</strong>
+                </div>
+            )}
 
             {/* Sports */}
             {player.sports?.length > 0 && (
                 <div className="player-sports">
-                    {player.sports.map((sport) => (
-                        <span
-                            className="sport-tag"
-                            key={sport}
-                        >
-                            {sport}
+                    {player.sports.map((s) => (
+                        <span className="sport-tag" key={s.sport_id}>
+                            {s.sport_name}
                         </span>
                     ))}
                 </div>

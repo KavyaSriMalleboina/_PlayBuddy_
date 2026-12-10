@@ -290,7 +290,7 @@ function Home() {
 
                 <h2>
                     Your next game
-                    <span> starts with a hello.</span>
+                    <span> starts with a CLICK!.</span>
                 </h2>
 
                 <p>

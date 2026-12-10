@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    MEETUP HISTORY PAGE (Teal + Mint-White + Charcoal + Grey Harmony)
    ========================================================================== */
 
@@ -227,7 +227,6 @@
     transform: translateY(-4px);
     border-color: var(--pb-card-border-hover);
     box-shadow: var(--pb-card-shadow-hover);
-    background: #ffffff;
 }
 
 .history-card-top {

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    LOGIN & REGISTRATION PAGES (Hero Card Mixture)
    ========================================================================== */
 
@@ -135,7 +135,7 @@
     padding: 0 16px;
     border: 1.5px solid #d0e3d6;
     border-radius: 12px;
-    background: #ffffff;
+    background: var(--pb-input-bg);
     color: var(--pb-text-dark);
     font-family: inherit;
     font-size: 14px;

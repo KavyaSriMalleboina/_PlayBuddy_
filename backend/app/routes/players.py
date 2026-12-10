@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import func, or_, and_, case
 
+from services.matching import calculate_similarity
 from db.database import get_db
 from core.dependencies import get_current_user
 
@@ -364,8 +365,127 @@ def get_public_profile(
 
     }
 
-
-
 @router.get("/recommendations")
-def get_recommendations():
-    pass
+def get_recommendations(
+
+    limit: int = Query(default=10, ge=1, le=50),
+
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+
+):
+
+    # ------------------------------------------
+    # 1. GET CURRENT USER'S SPORTS
+    # ------------------------------------------
+
+    if not current_user.sports:
+        return {
+            "recommendations": [],
+            "total": 0
+        }
+
+
+    # ------------------------------------------
+    # 2. FIND EXISTING CONNECTIONS
+    # ------------------------------------------
+
+    excluded_ids = db.query(
+        Connection.sender_id
+    ).filter(
+        Connection.receiver_id == current_user.id
+    ).union(
+        db.query(
+            Connection.receiver_id
+        ).filter(
+            Connection.sender_id == current_user.id
+        )
+    ).all()
+
+    excluded_ids = {
+        row[0] for row in excluded_ids
+    }
+
+    excluded_ids.add(current_user.id)
+
+
+    # ------------------------------------------
+    # 3. FETCH CANDIDATE PLAYERS
+    # ------------------------------------------
+
+    candidates = db.query(User).options(
+        selectinload(User.sports)
+    ).filter(
+        ~User.id.in_(excluded_ids),
+        User.sports.any()
+    ).all()
+
+
+    # ------------------------------------------
+    # 4. CALCULATE SIMILARITY
+    # ------------------------------------------
+
+    recommendations = []
+
+    for player in candidates:
+
+        result = calculate_similarity(
+            current_user,
+            player
+        )
+
+        # Only recommend players sharing
+        # at least one sport.
+
+        if result["breakdown"]["sports"] == 0:
+            continue
+
+        recommendations.append({
+
+            "id": player.id,
+
+            "first_name": player.first_name,
+            "last_name": player.last_name,
+
+            "age": player.age,
+
+            "city": player.city,
+            "area": player.area,
+
+            "bio": player.bio,
+
+            "similarity_score": result["score"],
+
+            "breakdown": result["breakdown"],
+
+            "sports": [
+                {
+                    "sport_id": item.sport_id,
+                    "sport_name": item.sport.name,
+                    "playing_level": item.playing_level
+                }
+                for item in player.sports
+            ]
+
+        })
+
+
+    # ------------------------------------------
+    # 5. SORT BY SIMILARITY
+    # ------------------------------------------
+
+    recommendations.sort(
+        key=lambda x: x["similarity_score"],
+        reverse=True
+    )
+
+
+    # ------------------------------------------
+    # 6. RETURN TOP RECOMMENDATIONS
+    # ------------------------------------------
+
+    return {
+        "recommendations": recommendations[:limit],
+        "total": len(recommendations)
+    }
+
