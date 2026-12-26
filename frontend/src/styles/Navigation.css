@@ -209,16 +209,48 @@
 /* Navigation Responsive Design */
 @media (max-width: 768px) {
     .pb-navbar {
-        padding: 0 16px;
-        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 12px 16px;
+        gap: 10px 12px;
+        min-height: auto;
+    }
+
+    .pb-navbar .pb-brand {
+        order: 1;
     }
 
     .pb-navbar .pb-brand-name {
         font-size: 18px;
     }
 
+    .pb-profile-container {
+        order: 2;
+    }
+
+    .pb-navbar .pb-avatar-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .pb-navbar .pb-nav-links {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: center;
+        gap: 4px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .pb-navbar .pb-nav-link {
-        padding: 8px 10px;
-        font-size: 12px;
+        flex: 1;
+        padding: 8px 6px;
+        font-size: 12.5px;
+    }
+
+    .pb-profile-dropdown {
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(235px, calc(100vw - 32px));
     }
 }

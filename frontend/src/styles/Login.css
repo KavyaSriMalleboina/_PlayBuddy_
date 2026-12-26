@@ -225,3 +225,14 @@
     background: #38a66a;
 }
 
+@media (max-width: 480px) {
+    .login-page {
+        padding: 20px 14px;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+}
+

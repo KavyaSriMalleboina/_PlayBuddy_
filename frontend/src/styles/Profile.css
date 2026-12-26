@@ -637,6 +637,11 @@
 }
 
 @media (max-width: 768px) {
+    .profile-page {
+        width: min(100% - 28px, 1140px);
+        padding: 22px 0 48px;
+    }
+
     .profile-dashboard,
     .profile-form-grid {
         grid-template-columns: 1fr;
@@ -646,6 +651,13 @@
         flex-direction: column;
         text-align: center;
         gap: 16px;
+        padding: 24px 18px;
+    }
+
+    .profile-stat-card,
+    .profile-about-card,
+    .profile-edit-card {
+        padding: 22px 18px;
     }
 
     .profile-location {
@@ -656,5 +668,28 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
+    }
+
+    .sport-row,
+    .add-sport-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sport-name {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    .add-sport-btn {
+        width: 100%;
+    }
+
+    .profile-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .profile-form-actions button {
+        flex: 1 1 auto;
     }
 }

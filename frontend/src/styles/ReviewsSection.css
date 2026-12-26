@@ -394,3 +394,32 @@
 @keyframes rev-spin {
     to { transform: rotate(360deg); }
 }
+
+@media (max-width: 640px) {
+    .reviews-header {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .review-form {
+        padding: 20px 18px;
+    }
+
+    .review-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .review-submit-btn {
+        justify-content: center;
+    }
+
+    .review-card {
+        padding: 18px 16px;
+    }
+
+    .review-card-header {
+        flex-wrap: wrap;
+    }
+}

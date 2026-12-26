@@ -880,6 +880,10 @@
 }
 
 @media (max-width: 768px) {
+    .meetups-page {
+        padding: 22px 14px 48px;
+    }
+
     .meetups-grid,
     .meetups-form-grid,
     .meetups-detail-grid {
@@ -890,6 +894,98 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .meetups-heading-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .meetups-heading-actions button {
+        flex: 1 1 auto;
+    }
+
+    .meetups-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .meetups-search {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .meetups-sport-filter {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .meetups-sport-filter select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .meetups-clear-btn {
+        width: 100%;
+    }
+
+    .meetups-form {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .meetups-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .meetups-form-actions button {
+        flex: 1 1 auto;
+    }
+
+    .meetups-modal-backdrop {
+        padding: 12px;
+    }
+
+    .meetups-modal {
+        padding: 22px 18px;
+        border-radius: 20px;
+        max-height: 92vh;
+    }
+
+    .meetups-modal h2 {
+        font-size: 22px;
+    }
+
+    .meetups-host-tool-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .meetups-invitations {
+        padding: 18px 16px;
+    }
+
+    .meetups-invite-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .meetups-row-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .meetups-row-actions button {
+        flex: 1 1 auto;
+    }
+
+    .meetups-modal-actions button {
+        flex: 1 1 auto;
     }
 }
 

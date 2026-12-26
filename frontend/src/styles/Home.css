@@ -515,19 +515,115 @@
 }
 
 @media (max-width: 768px) {
+    .home-page {
+        padding: 16px 14px;
+    }
+
     .home-hero {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 45px 6% 30px;
+        gap: 24px;
+        min-height: auto;
+        padding: 36px 20px 28px;
+        border-radius: 24px;
+    }
+
+    .hero-content h1 {
+        margin: 22px 0 16px;
+        font-size: clamp(32px, 9vw, 44px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .hero-primary-btn {
+        width: 100%;
+        padding: 15px 20px;
+    }
+
+    .hero-visual {
+        min-height: 290px;
+    }
+
+    .orbit-one { width: 160px; height: 160px; }
+    .orbit-two { width: 215px; height: 215px; }
+    .orbit-three { width: 265px; height: 265px; }
+
+    .main-sport-icon {
+        width: 105px;
+        height: 105px;
+        border-radius: 26px;
+        font-size: 54px;
+    }
+
+    .floating-sport {
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+        font-size: 24px;
+    }
+
+    .sport-football { top: 10%; left: 10%; }
+    .sport-basketball { top: 18%; right: 6%; }
+    .sport-tennis { bottom: 18%; left: 6%; }
+    .sport-volleyball { right: 10%; bottom: 10%; }
+
+    .floating-note {
+        padding: 10px 12px;
+        gap: 9px;
+        border-radius: 13px;
+    }
+
+    .note-top { top: 0; right: 0; }
+    .note-bottom { bottom: 0; left: 0; }
+
+    .note-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .floating-note strong { font-size: 11.5px; margin-bottom: 2px; }
+    .floating-note small { font-size: 10px; }
+
+    .home-intro {
+        padding: 56px 0 48px;
+    }
+
+    .home-page .section-heading {
+        margin-bottom: 32px;
     }
 
     .home-philosophy {
         grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 40px 24px;
+        gap: 28px;
+        padding: 32px 20px;
+        border-radius: 22px;
+    }
+
+    .funny-point {
+        gap: 14px;
+        padding: 14px;
     }
 
     .feature-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .feature-card {
+        min-height: auto;
+        padding: 24px;
+    }
+
+    .home-ending {
+        padding: 56px 12px 48px;
     }
 }

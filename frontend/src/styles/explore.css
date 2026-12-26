@@ -401,8 +401,59 @@
 }
 
 @media (max-width: 768px) {
+    .explore-search-section {
+        position: relative;
+        top: 0;
+        padding: 16px 14px;
+    }
+
+    .explore-filters {
+        gap: 8px;
+    }
+
+    .filter-group {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 0;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        width: 100%;
+    }
+
+    .clear-filters-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .explore-results {
+        padding: 22px 14px 48px;
+    }
+
+    .results-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .results-header h2 {
+        font-size: 20px;
+    }
+
     .player-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .explore-player-card {
+        min-height: auto;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-group {
+        flex: 1 1 100%;
     }
 }
 
